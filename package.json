@@ -1,0 +1,13 @@
+{
+  "name": "scrollytelling-animation-studio",
+  "version": "1.0.0",
+  "description": "A professional GUI for journalists and designers to build interactive, scroll-driven web experiences",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

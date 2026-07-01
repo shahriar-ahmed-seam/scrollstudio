@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scrollytelling Animation Studio</title>
+
+  <!-- Google Fonts — Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/src/styles/main.css" />
+
+  <!-- Favicon (inline data-uri) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Cpath d='M8 24V8l5 4 5-4 5 4v12' stroke='%2358a6ff' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='20' r='3' fill='%2358a6ff'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- ─── Loading overlay ──────────────────────────────────────────── -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Loading Studio…</div>
+  </div>
+
+  <!-- ─── Main Application Shell ───────────────────────────────────── -->
+  <div id="app">
+
+    <!-- ── Top Bar ─────────────────────────────────────────────────── -->
+    <div id="top-bar">
+      <div class="topbar-left">
+        <div class="topbar-logo">
+          <!-- Logo SVG -->
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="6" fill="#161b22"/>
+            <path d="M8 24V8l5 4 5-4 5 4v12" stroke="#58a6ff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="20" r="3" fill="#58a6ff"/>
+          </svg>
+          <span>Scroll<span class="logo-accent">Studio</span></span>
+        </div>
+        <nav class="topbar-nav">
+          <button class="topbar-nav-btn">File</button>
+          <button class="topbar-nav-btn">Edit</button>
+          <button class="topbar-nav-btn">View</button>
+          <button class="topbar-nav-btn">Help</button>
+        </nav>
+      </div>
+
+      <div class="topbar-center">
+        <span id="topbar-scene-name">—</span>
+      </div>
+
+      <div class="topbar-right">
+        <button class="topbar-btn" title="Keyboard Shortcuts" id="btn-shortcuts">
+          ⌨ Shortcuts
+        </button>
+        <button class="topbar-btn" title="Export Project">
+          ↗ Export
+        </button>
+        <button class="topbar-btn topbar-btn-primary" title="Preview in Browser">
+          ▶ Preview
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Left Sidebar: Layer Panel ───────────────────────────────── -->
+    <div id="layer-panel"></div>
+
+    <!-- ── Center: Preview Viewport ────────────────────────────────── -->
+    <div id="preview-viewport"></div>
+
+    <!-- ── Right Sidebar: Properties Panel ─────────────────────────── -->
+    <div id="properties-panel"></div>
+
+    <!-- ── Bottom: Timeline ────────────────────────────────────────── -->
+    <div id="timeline-panel"></div>
+
+  </div>
+
+  <!-- ─── Keyboard shortcuts overlay ───────────────────────────────── -->
+  <div class="shortcuts-overlay" id="shortcuts-overlay">
+    <h3 style="margin-bottom: 12px; font-size: 14px; color: var(--text-primary);">Keyboard Shortcuts</h3>
+    <div class="shortcut-row">
+      <span style="color: var(--text-secondary); font-size: 12px;">Play / Pause Auto-Scroll</span>
+      <div class="shortcut-keys"><span class="shortcut-key">Space</span></div>
+    </div>
+    <div class="shortcut-row">
+      <span style="color: var(--text-secondary); font-size: 12px;">Scrub Forward</span>
+      <div class="shortcut-keys"><span class="shortcut-key">→</span></div>
+    </div>
+    <div class="shortcut-row">
+      <span style="color: var(--text-secondary); font-size: 12px;">Scrub Backward</span>
+      <div class="shortcut-keys"><span class="shortcut-key">←</span></div>
+    </div>
+    <div class="shortcut-row">
+      <span style="color: var(--text-secondary); font-size: 12px;">Jump +5%</span>
+      <div class="shortcut-keys"><span class="shortcut-key">Shift</span><span class="shortcut-key">→</span></div>
+    </div>
+    <div class="shortcut-row">
+      <span style="color: var(--text-secondary); font-size: 12px;">Go to Start</span>
+      <div class="shortcut-keys"><span class="shortcut-key">Home</span></div>
+    </div>
+    <div class="shortcut-row">
+      <span style="color: var(--text-secondary); font-size: 12px;">Go to End</span>
+      <div class="shortcut-keys"><span class="shortcut-key">End</span></div>
+    </div>
+    <div class="shortcut-row">
+      <span style="color: var(--text-secondary); font-size: 12px;">Delete Keyframe</span>
+      <div class="shortcut-keys"><span class="shortcut-key">Del</span></div>
+    </div>
+    <div class="shortcut-row">
+      <span style="color: var(--text-secondary); font-size: 12px;">Scene 1 / 2 / 3</span>
+      <div class="shortcut-keys"><span class="shortcut-key">Alt</span><span class="shortcut-key">1</span> <span class="shortcut-key">2</span> <span class="shortcut-key">3</span></div>
+    </div>
+    <div style="margin-top: 12px; text-align: center;">
+      <button onclick="document.getElementById('shortcuts-overlay').classList.remove('visible')" style="padding: 4px 16px; border: 1px solid var(--border-primary); background: var(--bg-surface); color: var(--text-secondary); border-radius: 4px; cursor: pointer; font-size: 12px;">Close</button>
+    </div>
+  </div>
+
+  <!-- ─── Main script (ES Module) ──────────────────────────────────── -->
+  <script type="module">
+    import './src/App.js';
+
+    // Hide loading overlay after a short delay
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const overlay = document.getElementById('loading-overlay');
+        if (overlay) overlay.classList.add('hidden');
+      }, 400);
+
+      // Top-bar scene name sync
+      const topSceneName = document.getElementById('topbar-scene-name');
+      const observer = new MutationObserver(() => {
+        const sceneTitle = document.querySelector('.pv-scene-title');
+        if (sceneTitle && topSceneName) {
+          topSceneName.textContent = sceneTitle.textContent;
+        }
+      });
+      observer.observe(document.getElementById('preview-viewport'), {
+        childList: true,
+        subtree: true,
+        characterData: true,
+      });
+
+      // Shortcuts overlay toggle
+      document.getElementById('btn-shortcuts')?.addEventListener('click', () => {
+        document.getElementById('shortcuts-overlay')?.classList.toggle('visible');
+      });
+    });
+  </script>
+
+</body>
+</html>
